@@ -1,0 +1,79 @@
+{% extends 'Teacher/base.html' %}
+{% block content %}
+<style>
+    .exam-list-container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .exam-list-container h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .exam-card {
+        background-color: #fdfdfd;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        margin-bottom: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .exam-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .exam-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .exam-date {
+        font-size: 14px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    .exam-actions {
+        margin-top: 10px;
+    }
+
+    .exam-actions a {
+        text-decoration: none;
+        background-color: #1d72b8;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: background-color 0.3s;
+    }
+
+    .exam-actions a:hover {
+        background-color: #155d91;
+    }
+</style>
+
+<div class="exam-list-container">
+    <h2>Your Created Exams</h2>
+
+    {% if exams %}
+        {% for exam in exams %}
+            <div class="exam-card">
+                <div class="exam-title">{{ exam.title }}</div>
+                <div class="exam-date">Start Time: {{ exam.start_time }}</div>
+                <div class="exam-actions">
+                    <a href="{% url 'User2:view_exam_submissions' exam.id %}">View Submissions</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; color: #888;">You have not created any exams yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

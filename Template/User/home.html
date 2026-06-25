@@ -1,0 +1,40 @@
+{% extends 'User/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4 text-primary">Welcome to Your Dashboard</h1>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-circle display-4 text-primary mb-3"></i>
+                    <h5 class="card-title">Profile</h5>
+                    <p class="card-text">View and update your profile details.</p>
+                    <a href="{% url 'User:view_profile' %}" class="btn btn-outline-primary">Go to Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-arrow-right display-4 text-danger mb-3"></i>
+                    <h5 class="card-title">Logout</h5>
+                    <p class="card-text">Log out from your session securely.</p>
+                    <a href="{% url 'Guest:home' %}" class="btn btn-outline-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br><br>
+<br>
+{% endblock %}

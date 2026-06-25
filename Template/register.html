@@ -1,0 +1,179 @@
+{% extends 'Admin/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #f4f4f9;
+    }
+
+    .register-container {
+        width: 100%;
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+        text-align: left;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #218838;
+    }
+
+    #message {
+        margin-top: 15px;
+        color: red;
+    }
+
+    .success {
+        color: green;
+    }
+
+    .password-strength {
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .weak { color: red; }
+    .medium { color: orange; }
+    .strong { color: green; }
+</style>
+
+<div class="register-container">
+    <h1>Register</h1>
+    <form id="register-form" method="post">
+        {% csrf_token %}
+
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone_number">Phone Number:</label>
+        <input type="text" id="phone_number" name="phone_number" required>
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" required></textarea>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <p id="password-strength" class="password-strength"></p>
+
+        <label for="first_name">First Name:</label>
+        <input type="text" id="first_name" name="first_name" required>
+
+        <label for="last_name">Last Name:</label>
+        <input type="text" id="last_name" name="last_name" required>
+
+        <label for="date_of_birth">Date of Birth:</label>
+        <input type="date" id="date_of_birth" name="date_of_birth" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <div id="message"></div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#password').on('input', function() {
+            let password = $(this).val();
+            let strengthText = "";
+            let strengthClass = "";
+
+            if (password.length < 6) {
+                strengthText = "Weak (at least 6 characters required)";
+                strengthClass = "weak";
+            } else if (password.match(/[A-Za-z]/) && password.match(/[0-9]/)) {
+                strengthText = "Medium (add special characters for a strong password)";
+                strengthClass = "medium";
+            } else if (password.match(/[A-Za-z]/) && password.match(/[0-9]/) && password.match(/[\W]/)) {
+                strengthText = "Strong";
+                strengthClass = "strong";
+            } else {
+                strengthText = "Weak";
+                strengthClass = "weak";
+            }
+
+            $('#password-strength').text(strengthText).removeClass("weak medium strong").addClass(strengthClass);
+        });
+
+        $('#register-form').on('submit', function(event) {
+            event.preventDefault();
+
+            const formData = {
+                username: $('#username').val().trim(),
+                email: $('#email').val().trim(),
+                phone_number: $('#phone_number').val().trim(),
+                address: $('#address').val().trim(),
+                password: $('#password').val().trim(),
+                first_name: $('#first_name').val().trim(),
+                last_name: $('#last_name').val().trim(),
+                date_of_birth: $('#date_of_birth').val()
+            };
+
+            if (!formData.username || !formData.email || !formData.password || !formData.phone_number) {
+                $('#message').html('<p>Please fill in all required fields.</p>');
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: '{% url "Guest:register" %}',
+                data: JSON.stringify(formData),
+                contentType: 'application/json',
+                success: function(response) {
+                    if (response.message === 'Registration successful') {
+                        $('#message').html('<p class="success">' + response.message + '</p>');
+                        $('#register-form')[0].reset();
+                        $('#password-strength').text('');
+                    } else {
+                        $('#message').html('<p>' + response.message + '</p><pre>' + JSON.stringify(response.errors, null, 2) + '</pre>');
+                    }
+                },
+                error: function(error) {
+                    $('#message').html('<p>An error occurred. Please try again.</p>');
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'Admin/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>View Classes & Assigned Teachers</h2>
+    {% if classes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Assigned Teachers</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for class in classes %}
+                <tr>
+                    <td>{{ class.Class }}</td>
+                    <td>
+                        {% for teacher in class.Teachers.all %}
+                            {{ teacher.Name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <a href="{% url 'Admin:edit_class' class.id %}" class="edit-btn">Edit</a>
+                        <a href="{% url 'Admin:delete_class' class.id %}" class="delete-btn" onclick="return confirm('Are you sure you want to delete this class?');">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No classes found.</p>
+    {% endif %}
+</div>
+
+<style>
+    .container {
+        width: 80%;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+    }
+
+    tr:hover {
+        background: #f1f1f1;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .edit-btn {
+        background: #28a745;
+        color: white;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .edit-btn:hover {
+        background: #218838;
+    }
+
+    .delete-btn:hover {
+        background: #c82333;
+    }
+</style>
+
+{% endblock %}

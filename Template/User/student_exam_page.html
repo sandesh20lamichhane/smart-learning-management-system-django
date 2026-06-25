@@ -1,0 +1,189 @@
+{% extends 'User/base.html' %}
+{% block content %}
+<style>
+    .exam-container {
+        max-width: 900px;
+        margin: 30px auto;
+        font-family: 'Segoe UI', sans-serif;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+        text-align: center;
+        color: #1d3557;
+        margin-bottom: 30px;
+    }
+
+    .error {
+        color: red;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .question-block {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .question-block p {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 8px;
+        font-size: 14px;
+        resize: vertical;
+    }
+
+    input[type="file"] {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+    .submit-btn {
+        background-color: #1d72b8;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: block;
+        margin: 30px auto 0;
+    }
+
+    .submit-btn:hover {
+        background-color: #155d91;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="exam-container">
+    <h2>{{ exam.title }}</h2>
+
+    {% if error %}
+        <div class="error"><strong>{{ error }}</strong></div>
+        <a class="back-link" href="{% url 'student_exam_list' %}">← Back to Exams</a>
+    {% else %}
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for q in questions %}
+                <div class="question-block">
+                    <p><strong>Q{{ forloop.counter }}:</strong> {{ q.decrypted_text }} ({{ q.marks }} marks)</p>
+
+                    <label>Typed Answer:</label>
+                    <textarea name="typed_answer_{{ q.id }}" rows="4" placeholder="Write your answer here..."></textarea>
+
+                    <label style="margin-top: 10px; display: block;">Or Upload PDF:</label>
+                    <input type="file" name="pdf_answer_{{ q.id }}" accept=".pdf">
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn" onclick="return confirm('Submit exam? This action cannot be undone.');">Submit Exam</button>
+       <input type="file" id="videoInput" name="video_blob" style="display: none;">
+
+        </form>
+    {% endif %}
+</div>
+<script>
+let mediaRecorder;
+let recordedChunks = [];
+
+async function startRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+
+        const videoPreview = document.createElement('video');
+        videoPreview.srcObject = stream;
+        videoPreview.autoplay = true;
+        videoPreview.muted = true;
+        videoPreview.style.width = "0";
+        document.body.appendChild(videoPreview);
+
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = function(event) {
+            if (event.data.size > 0) {
+                recordedChunks.push(event.data);
+            }
+        };
+
+        mediaRecorder.start();
+
+        stream.getVideoTracks()[0].onended = function () {
+            alert("Camera access lost. Submitting exam...");
+            stopRecordingAndSubmit();
+        };
+
+    } catch (error) {
+        alert("Camera and microphone access are required to attend the exam.");
+        window.location.href = "{% url 'User:student_exam_list' %}";
+    }
+}
+
+async function stopRecordingAndSubmit() {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+    }
+
+    mediaRecorder.onstop = async function () {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+
+        const form = document.querySelector('form');
+        const formData = new FormData(form);
+        formData.append('video_blob', blob, 'exam_recording.webm');
+
+        // Disable submit button to avoid double submission
+        form.querySelector('button[type="submit"]').disabled = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.redirected) {
+                window.location.href = response.url;
+            } else {
+                alert("Error submitting exam. Please contact support.");
+            }
+        } catch (err) {
+            console.error("Submission error:", err);
+            alert("Error submitting exam.");
+        }
+    };
+}
+
+window.addEventListener('load', startRecording);
+
+// Intercept form submit
+document.querySelector('form').addEventListener('submit', function (e) {
+    e.preventDefault();  // Prevent default form submit
+    stopRecordingAndSubmit();  // Stop recording and submit using FormData
+});
+</script>
+{% endblock %}

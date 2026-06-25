@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}User Panel{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+    <header class="bg-primary text-white p-3 shadow">
+        <nav class="container d-flex justify-content-between align-items-center">
+            <h2 class="mb-0">Student Panel</h2>
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'User:user_home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'User:view_profile' %}">Profile</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'User:student_exam_list' %}">Attent Exam</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'User:student_attended_exams' %}">Attended Exam</a></li>
+
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'Guest:home' %}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mt-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p class="mb-0">&copy; 2025 Student Panel. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

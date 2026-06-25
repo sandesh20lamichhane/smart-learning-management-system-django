@@ -1,0 +1,61 @@
+{% extends 'Teacher/base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title text-primary">Exam: {{ exam.title }}</h2>
+      <h5 class="card-subtitle mb-2 text-muted">Student: {{ student.username }}</h5>
+    </div>
+  </div>
+
+  <form method="POST" action="{% url 'User2:mark_all_answers' %}">
+    {% csrf_token %}
+    <input type="hidden" name="student_id" value="{{ student.id }}">
+    <input type="hidden" name="exam_id" value="{{ exam.id }}">
+
+    {% for item in decrypted_data %}
+      <div class="card mb-4 border-info shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Question {{ forloop.counter }}</h5>
+          <p><strong>Question:</strong> {{ item.question_text }}</p>
+          <p><strong>Typed Answer:</strong> {{ item.answer.typed_answer|default:"-" }}</p>
+
+          {% if item.answer.pdf_answer %}
+            <p><strong>PDF:</strong> 
+              <a href="{{ item.answer.pdf_answer.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">Download PDF</a>
+            </p>
+          {% endif %}
+
+          {% with item.marking as mark %}
+            <div class="form-group mb-2">
+              <label for="marks_{{ item.answer.id }}"><strong>Marks:</strong></label>
+              <input type="number" class="form-control" name="marks_{{ item.answer.id }}" min="0" value="{{ mark.marks_awarded|default:'' }}" required>
+            </div>
+
+            <div class="form-group mb-2">
+              <label for="comments_{{ item.answer.id }}"><strong>Comments:</strong></label>
+              <textarea class="form-control" name="comments_{{ item.answer.id }}" rows="2">{{ mark.comments|default:'' }}</textarea>
+            </div>
+          {% endwith %}
+
+          <input type="hidden" name="answer_ids" value="{{ item.answer.id }}">
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-success btn-lg">💾 Save All Marks</button>
+    </div>
+  </form>
+
+  {% if video %}
+    <div class="mt-4">
+      <p><strong>Video:</strong></p>
+      <video width="100%" height="auto" controls class="border rounded">
+        <source src="{{ video.url }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

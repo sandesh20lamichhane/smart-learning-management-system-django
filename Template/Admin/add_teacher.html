@@ -1,0 +1,87 @@
+{% extends 'Admin/base.html' %}
+
+{% block content %}
+
+{% if d == 1 %}
+    <script>
+        alert("Teacher already Exist")
+    </script>
+{% endif %}
+    
+<div class="form-container">
+    <h2>Add Teacher</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="name">Name:</label>
+        <input type="text" name="name" placeholder="Enter teacher's name" required>
+
+        <label for="age">Age:</label>
+        <input type="number" name="age" placeholder="Enter age" required>
+
+        <label for="gender">Gender:</label>
+        <select name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Add Teacher</button>
+    </form>
+</div>
+
+<style>
+    .form-container {
+        max-width: 500px;
+        background: white;
+        padding: 20px;
+        margin: auto;
+        margin-top: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #28a745;
+        color: white;
+        border: none;
+        margin-top: 15px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #218838;
+    }
+</style>
+
+{% endblock %}

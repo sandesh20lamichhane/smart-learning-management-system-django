@@ -1,0 +1,110 @@
+{% extends 'Admin/base.html' %}
+{% block content %}
+<style>
+    .container {
+        max-width: 1000px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+
+    th, td {
+        padding: 12px 16px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #34495e;
+        color: white;
+        text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    a {
+        color: #1a73e8;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    .btn {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+        background-color: #c0392b;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container">
+    <h2>Submissions for {{ exam.title }}</h2>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Submitted At</th>
+            <th>Answer Video</th>
+            <th>Action</th>
+        </tr>
+        {% for submission in student_submissions %}
+        <tr>
+            <td>{{ submission.student.username }}</td>
+            <td>{{ submission.submitted_at }}</td>
+            <td>
+                {% if submission.video %}
+                    <a href="{{ submission.video.url }}" target="_blank">View Video</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                <form method="POST" action="{% url 'Admin:approve_reappear' exam.id submission.student.id %}" onsubmit="return confirm('Allow reappear? This will delete all answers of this student for this exam.');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Approve For Reappear</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a class="back-link" href="{% url 'Admin:admin_exam_list' %}">← Back to Exams</a>
+</div>
+{% endblock %}

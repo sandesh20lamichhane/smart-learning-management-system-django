@@ -1,0 +1,82 @@
+{% extends 'Admin/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Edit Students</h2>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Username:</label>
+        <input type="text" name="username" value="{{ user.username }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ user.email }}" required>
+
+        <label>Phone Number:</label>
+        <input type="text" name="phone_number" value="{{ user.phone_number|default_if_none:'' }}">
+
+        <label>Address:</label>
+        <textarea name="address">{{ user.address|default_if_none:'' }}</textarea>
+
+        <label>Course:</label>
+        <select name="course">
+            <option value="">Not Assigned</option>
+            {% for course in courses %}
+                <option value="{{ course.id }}" {% if user.course and user.course.id == course.id %}selected{% endif %}>
+                    {{ course.Class }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update User</button>
+    </form>
+</div>
+
+<style>
+    .form-container {
+        max-width: 500px;
+        background: white;
+        padding: 20px;
+        margin: auto;
+        margin-top: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        margin-top: 15px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+</style>
+
+{% endblock %}

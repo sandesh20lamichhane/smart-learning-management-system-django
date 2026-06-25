@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+
+db.sqlite3
+
+.env
+
+media/
+uploads/
+
+.vscode/
+.dist/
+
+*.pem
+
+staticfiles/
+
+.DS_Store
+
+
+# Virtual Environment
+venv/
+.venv/
+
+# Python
+*.pyc
+__pycache__/
+
+# Database
+db.sqlite3
+
+# RSA Keys
+*.pem
+
+# Uploaded Files
+media/
+uploads/
+
+# Collected Static Files
+staticfiles/

@@ -1,0 +1,65 @@
+{% extends 'User/base.html' %}
+
+{% block title %}View Profile{% endblock %}
+
+{% block content %}
+<style>
+    .profile-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+        background: white;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .profile-container h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .profile-info {
+        text-align: left;
+        font-size: 18px;
+        color: #555;
+    }
+
+    .profile-info p {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .edit-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        color: white;
+        background: #007bff;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: 0.3s ease-in-out;
+    }
+
+    .edit-btn:hover {
+        background: #0056b3;
+    }
+</style>
+
+<div class="profile-container">
+    <h1>Your Profile</h1>
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone Number:</strong> {{ user.phone_number }}</p>
+        <p><strong>Address:</strong> {{ user.address }}</p>
+        <p><strong>First Name:</strong> {{ user.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+        <p><strong>Date of Birth:</strong> {{ user.date_of_birth }}</p>
+    </div>
+    <a href="{% url 'User:edit_profile' %}" class="edit-btn">Edit Profile</a>
+</div>
+{% endblock %}

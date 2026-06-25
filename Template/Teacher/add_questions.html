@@ -1,0 +1,133 @@
+{% extends 'Teacher/base.html' %}
+{% block content %}
+<style>
+    .question-container {
+        max-width: 800px;
+        margin: 30px auto;
+        background: #fdfdfd;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .question-container h2, .question-container h3 {
+        text-align: center;
+        color: #333;
+    }
+
+    .question-container form label {
+        display: block;
+        margin-top: 15px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .question-container textarea,
+    .question-container input[type="number"],
+    .question-container input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+    .question-container button {
+        background-color: #1d72b8;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .question-container button:hover {
+        background-color: #155d91;
+    }
+
+    .question-container .cancel-link {
+        margin-left: 15px;
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .question-container ul {
+        margin-top: 30px;
+        padding-left: 20px;
+    }
+
+    .question-container ul li {
+        margin-bottom: 12px;
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .question-container ul li a {
+        margin-left: 10px;
+        color: #1d72b8;
+        text-decoration: none;
+    }
+
+    .message {
+        color: green;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+</style>
+
+<div class="question-container">
+    <h2>Add Questions to Exam: {{ exam.title }}</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {% if edit_question %}
+            <input type="hidden" name="question_id" value="{{ edit_question.id }}">
+            <label>Edit Question:</label>
+            <textarea name="question_text" rows="4" required>{{ edit_question.decrypted_text }}</textarea>
+
+            <label>Marks:</label>
+            <input type="number" name="marks" value="{{ edit_question.marks }}" required>
+
+            <button type="submit" name="edit_question">Update Question</button>
+            <a class="cancel-link" href="{% url 'User2:add_questions' exam.id %}">Cancel</a>
+        {% else %}
+            <label>Question Text:</label>
+            <textarea name="question_text" rows="4" required></textarea>
+
+            <label>Marks:</label>
+            <input type="number" name="marks" required>
+
+            <button type="submit" name="add_question">Add Question</button>
+        {% endif %}
+    </form>
+
+    <hr>
+
+    <h3>Added Questions</h3>
+    <ul>
+        {% for q in questions %}
+            <li>
+                {{ q.decrypted_text }} ({{ q.marks }} marks)
+                | <a href="?edit_id={{ q.id }}">Edit</a>
+                | <a href="{% url 'User2:delete_question' q.id %}" onclick="return confirm('Are you sure you want to delete this question?');">Delete</a>
+            </li>
+        {% empty %}
+            <li>No questions added yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

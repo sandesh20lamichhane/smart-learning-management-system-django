@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Online Exam System{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f9f9fb;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .hero-section {
+        background: linear-gradient(to right, #007bff, #00c6ff);
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-section h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .hero-section p {
+        font-size: 1.2rem;
+    }
+
+    .features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 40px;
+        gap: 20px;
+    }
+
+    .feature-card {
+        background: white;
+        width: 280px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 60px;
+        padding: 25px;
+        background: #212529;
+        color: #ffffff;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    .btn-exam {
+        margin-top: 15px;
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .btn-exam:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="container">
+    <div class="hero-section">
+        <h1>Online Exam Management System</h1>
+        <p>Efficiently manage your exams, submissions, and results from anywhere.</p>
+        <a href="{% url 'Guest:login' %}" class="btn-exam">Login to Dashboard</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>Upcoming Exams</h3>
+            <p>View and attend scheduled exams based on your class and subjects.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Answer Submissions</h3>
+            <p>Submit videos or documents for your answers securely and on time.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Reappear Requests</h3>
+            <p>Missed an exam? Request reattempts and track approvals.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Instant Results</h3>
+            <p>View evaluated results, scores, and teacher feedback easily.</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; {{ now.year }} ACADEMIX - Smart Exam Platform</p>
+    </div>
+</div>
+{% endblock %}

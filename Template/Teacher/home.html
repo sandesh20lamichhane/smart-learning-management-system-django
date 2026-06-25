@@ -1,0 +1,180 @@
+{% extends 'Teacher/base.html' %}
+
+{% block title %}Teacher Dashboard - Home{% endblock %}
+
+{% block extra_styles %}
+<style>
+    body {
+        background-color: #f8fafc;
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #1f2937;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .welcome-section {
+        text-align: center;
+        margin-bottom: 60px;
+        padding-top: 40px;
+    }
+
+    .welcome-section h2 {
+        font-size: 2.75rem;
+        font-weight: 700;
+        color: #0d6efd;
+    }
+
+    .welcome-section p {
+        font-size: 1.15rem;
+        color: #64748b;
+        margin-top: 10px;
+    }
+
+    .info-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .card {
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        border-radius: 18px;
+        padding: 30px 25px;
+        width: 270px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease-in-out;
+        text-align: center;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .card i {
+        font-size: 2.75rem;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+
+    .card h5 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 12px;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+        color: #6b7280;
+        margin-bottom: 15px;
+    }
+
+    .card a.btn {
+        font-size: 0.85rem;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .card a.btn:hover {
+        background-color: #0d6efd;
+        color: #fff;
+        border-color: #0d6efd;
+    }
+
+    .upcoming-section {
+        background-color: #ffffff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        margin-top: 70px;
+    }
+
+    .upcoming-section h4 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    .upcoming-item {
+        background-color: #f1f5f9;
+        padding: 16px 20px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #374151;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .upcoming-item::before {
+        content: "📌";
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+        .info-cards {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            width: 100%;
+        }
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="welcome-section">
+        <h2>Welcome, {{ user.Name }}</h2>
+        <p>Empowering you to manage your class, exams, and student progress all in one place.</p>
+    </div>
+
+    <div class="info-cards">
+        <div class="card">
+            <i class="bi bi-journal-check"></i>
+            <h5>My Exams</h5>
+            <p>Create, manage, and review student submissions effortlessly.</p>
+        </div>
+
+        <div class="card">
+            <i class="bi bi-people"></i>
+            <h5>My Students</h5>
+            <p>Track student performance and view academic progress reports.</p>
+        </div>
+
+        <div class="card">
+            <i class="bi bi-calendar-event"></i>
+            <h5>Timetable</h5>
+            <p>Check your class schedules and upcoming lectures in one view.</p>
+        </div>
+
+        <div class="card">
+            <i class="bi bi-chat-left-text"></i>
+            <h5>Messages</h5>
+            <p>Connect with students and parents to discuss academic queries.</p>
+        </div>
+    </div>
+
+    <div class="upcoming-section mt-5">
+        <h4><i class="bi bi-bell me-2"></i>Announcements & Reminders</h4>
+        <div class="upcoming-item">📌 New exam format will be followed from next semester.</div>
+        <div class="upcoming-item">📌 Timetable has been updated for Class 10B.</div>
+        <div class="upcoming-item">📌 Staff meeting scheduled on Friday, 3 PM.</div>
+    </div>
+</div>
+{% endblock %}

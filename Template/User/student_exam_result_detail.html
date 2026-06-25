@@ -1,0 +1,124 @@
+{% extends 'User/base.html' %}
+{% block content %}
+<style>
+    .result-container {
+        max-width: 900px;
+        margin: 30px auto;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        color: #1d3557;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #1d72b8;
+        color: white;
+        text-align: left;
+    }
+
+    td a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    td a:hover {
+        text-decoration: underline;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        text-decoration: none;
+        color: #555;
+    }
+</style>
+
+<div class="result-container">
+    <h2>{{ exam.title }} – Your Responses</h2>
+
+<table id="result-table">
+    <thead>
+        <tr>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Marks</th>
+            <th>Comment</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ans in answers %}
+        <tr>
+            <td>{{ ans.question_text }}</td>
+            <td>
+                {% if ans.typed_answer %}
+                    {{ ans.typed_answer|truncatewords:20 }}
+                {% elif ans.pdf_answer %}
+                    <a href="{{ ans.pdf_answer.url }}" target="_blank">View PDF</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td class="marks">
+                {{ ans.marks_awarded|default:"Pending" }}
+            </td>
+            <td>{{ ans.comments|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="2"></td>
+            <th>Total Marks</th>
+            <th id="total-marks">Calculating...</th>
+        </tr>
+    </tfoot>
+</table>
+
+
+    <a href="{% url 'User:student_attended_exams' %}" class="back-link">← Back to Attended Exams</a>
+</div>
+<br>
+<br>
+<br><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let total = 0;
+        const markCells = document.querySelectorAll(".marks");
+
+        markCells.forEach(cell => {
+            const value = cell.textContent.trim();
+            if (!isNaN(value)) {
+                total += parseFloat(value);
+            }
+        });
+
+        document.getElementById("total-marks").textContent = total;
+    });
+</script>
+
+{% endblock %}
