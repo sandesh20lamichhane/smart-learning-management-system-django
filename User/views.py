@@ -74,8 +74,21 @@ def student_exam_list(request):
         'exams': exams
     })
 
+import os
 from User2.utils.encryption import *
-with open('private_key.pem', 'rb') as f:
+
+KEY_FILE = "private_key.pem"
+
+if not os.path.exists(KEY_FILE):
+    private_key, public_key = generate_keys()
+
+    with open("private_key.pem", "wb") as f:
+        f.write(private_key)
+
+    with open("public_key.pem", "wb") as f:
+        f.write(public_key)
+
+with open(KEY_FILE, "rb") as f:
     PRIVATE_KEY = f.read()
 
 def student_attend_exam(request, exam_id):
